@@ -1,0 +1,6 @@
+slack-bolt==1.31.1
+slack-cli-hooks<1.0.0
+
+[dev]
+pytest==9.2.0
+ruff==0.17.6

@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: first-slack-app
+Version: 0.0.0
+Requires-Python: >=3.11
+License-File: LICENSE
+Requires-Dist: slack-bolt==1.31.1
+Requires-Dist: slack-cli-hooks<1.0.0
+Provides-Extra: dev
+Requires-Dist: pytest==9.2.0; extra == "dev"
+Requires-Dist: ruff==0.17.6; extra == "dev"
+Dynamic: license-file
