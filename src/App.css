@@ -327,3 +327,21 @@ h1 {
   color: #858b7b;
   font-size: 11px;
 }
+
+.channel-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.channel-card .huddle-channel{
+  width: fit-content;
+  cursor: pointer;
+}
+
+.channel-card .huddle-info {
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid #30342a;
+}
