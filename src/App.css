@@ -133,8 +133,9 @@ nav {
 }
 
 .content {
-  max-width: 1100px;
-  margin: 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
   padding: 55px 40px;
 }
 
@@ -356,7 +357,7 @@ h1 {
   padding: 5px 10px;
   border-radius: 6px;
   background: #30342a;
-  color: #c5cca3
+  color: #c5cca3;
   font-size: 13px;
 }
 
@@ -383,7 +384,7 @@ h1 {
   place-items: center;
   border-radius: 6px;
   background: #30342a;
-  color: a4ad78;
+  color: #a4ad78;
   font-size: 16px;
   font-weight: 600;
 }
