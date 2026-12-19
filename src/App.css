@@ -68,6 +68,7 @@ button {
   letter-spacing: 1.2px;
   color: #858b7b;
   font-weight: 650;
+  margin: 0 0 10px;
 }
 
 .workspace-name {
@@ -138,14 +139,9 @@ nav {
 }
 
 .page-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: block;
 }
 
-.eyebrow {
-  margin: 0 0 12px;
-}
 
 h1 {
   font-size: 29px;
@@ -156,7 +152,8 @@ h1 {
 .subtitle {
   color: #858b7b;
   font-size: 13px;
-  margin-top: 10px;
+  margin: 8px 0 0;
+  line-height: 1.5;
 }
 
 .refresh-button {

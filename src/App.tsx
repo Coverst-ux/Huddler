@@ -1,5 +1,5 @@
 import "./App.css";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 type Huddle = {
   topic: string;
@@ -30,17 +30,69 @@ const demoChannels: Channel[] = [
 
 function App() {
   const [expandedChannel, setExpandedChannel] = useState<string | null>(null);
-  const activeHuddles = demoChannels.filter((channel) => channel.huddle !== null);
+  const activeHuddles = demoChannels.filter(
+    (channel) => channel.huddle !== null,
+  );
   const totalPeople = demoChannels.reduce(
     (total, channel) => total + (channel.huddle?.participants.length ?? 0),
     0,
-  );  
+  );
 
   const [activeTab, setActiveTab] = useState<"Active Huddles" | "All Channels">(
     "Active Huddles",
   );
 
   const displayHuddles = activeTab === "Active Huddles" ? activeHuddles : [];
+
+  let huddleContent: ReactNode;
+
+  if (activeTab === "Active Huddles") {
+    if (displayHuddles.length === 0) {
+      huddleContent = <p>No active huddles right now. Check back later!</p>;
+    } else {
+      huddleContent = displayHuddles.map((huddle) => (
+        <article className="huddle-card" key={huddle.name}>
+          <div className="huddle-info">
+            <span className="huddle-channel"># {huddle.name}</span>
+            <h3>{huddle.huddle!.topic}</h3>
+            <p>{huddle.huddle!.participants.join(", ")}</p>
+          </div>
+          <div className="huddle-participants">
+            <strong>{huddle.huddle!.participants.length}</strong>
+            <span>people</span>
+          </div>
+        </article>
+      ));
+    }
+  } else {
+    huddleContent = demoChannels.map((channel) => {
+      const isExpanded = expandedChannel === channel.name;
+
+      return (
+        <div className="huddle-card channel-card" key={channel.name}>
+          <button
+            className="huddle-channel"
+            onClick={() => setExpandedChannel(isExpanded ? null : channel.name)}
+          >
+            # {channel.name} {isExpanded ? "−" : "+"}
+          </button>
+
+          {isExpanded && (
+            <div className="huddle-info">
+              {channel.huddle ? (
+                <>
+                  <h3>{channel.huddle.topic}</h3>
+                  <p>{channel.huddle.participants.join(", ")}</p>
+                </>
+              ) : (
+                <p>No active huddle.</p>
+              )}
+            </div>
+          )}
+        </div>
+      );
+    });
+  }
   return (
     <div className="app">
       <aside className="sidebar">
@@ -85,14 +137,15 @@ function App() {
           <div className="page-heading">
             <div>
               <p className="eyebrow">WORKSPACE OVERVIEW</p>
-              <h1>Active Huddles</h1>
+              <h1>{activeTab}</h1>
               <p className="subtitle">
-                See who's talking across your workspace.
+                {activeTab === "Active Huddles"
+                  ? "See who's talking across your workspace."
+                  : "Browse channels across your workspace."}
               </p>
             </div>
-
-            <button className="refresh-button">↻ Refresh</button>
           </div>
+
           <div className="stats">
             <div className="stat-card">
               <span>ACTIVE HUDDLES</span>
@@ -104,7 +157,7 @@ function App() {
             </div>
             <div className="stat-card">
               <span>CHANNELS CHECKED</span>
-              <strong>demoChannels.length</strong>
+              <strong>{demoChannels.length}</strong>
             </div>
           </div>
           <div className="section-heading">
@@ -112,51 +165,7 @@ function App() {
             <span>{demoChannels.length} sessions</span>
           </div>
 
-          <div className="huddle-list">
-            {activeTab === "Active Huddles"
-              ? displayHuddles.map((huddle) => (
-                  <article className="huddle-card" key={huddle.name}>
-                    <div className="huddle-info">
-                      <span className="huddle-channel"># {huddle.name}</span>
-                      <h3>{huddle.huddle!.topic}</h3>
-                      <p>{huddle.huddle!.participants.join(", ")}</p>
-                    </div>
-                    <div className="huddle-participants">
-                      <strong>{huddle.huddle!.participants.length}</strong>
-                      <span>people</span>
-                    </div>
-                  </article>
-                ))
-              : demoChannels.map((channel) => {
-                  const isExpanded = expandedChannel === channel.name;
-
-                  return (
-                    <div className="huddle-card channel-card" key={channel.name}>
-                      <button
-                        className="huddle-channel"
-                        onClick={() =>
-                          setExpandedChannel(isExpanded ? null : channel.name)
-                        }
-                      >
-                        # {channel.name} {isExpanded ? "−" : "+"}
-                      </button>
-
-                      {isExpanded && (
-                        <div className="huddle-info">
-                          {channel.huddle ? (
-                            <>
-                              <h3>{channel.huddle.topic}</h3>
-                              <p>{channel.huddle.participants.join(", ")}</p>
-                            </>
-                          ) : (
-                            <p>No active huddle.</p>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-          </div>
+          <div className="huddle-list">{huddleContent}</div>
         </section>
       </main>
     </div>
