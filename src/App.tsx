@@ -71,10 +71,21 @@ function App() {
       return (
         <div className="huddle-card channel-card" key={channel.name}>
           <button
-            className="huddle-channel"
+            className="channel-header"
             onClick={() => setExpandedChannel(isExpanded ? null : channel.name)}
           >
-            # {channel.name} {isExpanded ? "−" : "+"}
+            <span className="huddle-channel"># {channel.name}</span>
+
+            <span
+              className={`channel-status ${channel.huddle ? "active" : "inactive"}`}
+            >
+              {" "}
+              {channel.huddle ? "Active" : "Inactive"}
+            </span>
+
+            <span className="expand-indicator">
+              {isExpanded ? "-" : "+"}
+            </span>
           </button>
 
           {isExpanded && (
@@ -82,7 +93,15 @@ function App() {
               {channel.huddle ? (
                 <>
                   <h3>{channel.huddle.topic}</h3>
-                  <p>{channel.huddle.participants.join(", ")}</p>
+                  <div className="participant-list">
+                    {" "}
+                    {channel.huddle.participants.map((participant) => (
+                      <span className="participant" key={participant}>
+                        {" "}
+                        {participant}{" "}
+                      </span>
+                    ))}{" "}
+                  </div>
                 </>
               ) : (
                 <p>No active huddle.</p>

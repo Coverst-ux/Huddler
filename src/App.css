@@ -300,6 +300,7 @@ h1 {
 
 .huddle-info h3 {
   font-size: 17px;
+  font-weight: 600;
   margin: 10px 0 6px 4px;
 }
 
@@ -332,8 +333,9 @@ h1 {
   gap: 12px;
 }
 
-.channel-card .huddle-channel{
-  width: fit-content;
+.channel-header .huddle-channel{
+  display: inline-block;
+  align-self: center;
   cursor: pointer;
 }
 
@@ -341,4 +343,47 @@ h1 {
   width: 100%;
   padding-top: 12px;
   border-top: 1px solid #30342a;
+}
+
+.participant-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.participant {
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #30342a;
+  color: #c5cca3
+  font-size: 13px;
+}
+
+.channel-header {
+  display:flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+
+.channel-header > span:last-child{
+  margin-left: auto;
+  color: #858b7b;
+}
+
+.expand-indicator {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: #30342a;
+  color: a4ad78;
+  font-size: 16px;
+  font-weight: 600;
 }
