@@ -18,4 +18,4 @@ Expandable Channel Details: View more information about individual channels
 - Slack API (planned)
 
 ## Status
-This is still a WIP and is demo-based. Slack integration is being worked on as soon as my request to Hack Club admins gets accepted.
+This is still a WIP and is demo-based. Slack integration is being worked on as soon as my request to Hack Club admins gets accepted

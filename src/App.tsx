@@ -65,6 +65,9 @@ function App() {
       ));
     }
   } else {
+    // Render every workspace channel and allow users to expand each one
+    // Active channels display their huddle topic and participants
+    // while inactive channels display a status message
     huddleContent = demoChannels.map((channel) => {
       const isExpanded = expandedChannel === channel.name;
 
