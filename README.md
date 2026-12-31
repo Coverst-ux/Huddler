@@ -1,21 +1,27 @@
-# *The Huddler*
+# The Huddler
 
-Huddler is a Slack dashboard designed to help people discover active voice channels, find others to talk to, and make new friends within their interests 
+Huddler is a dashboard concept for discovering active voice channels and finding people to talk with in a Slack workspace.
 
-The goal is to make it easier to find people to talk with and see where members are collaborating without having to check multiple channels manually
+## Demo status
+
+**This version uses sample/demo huddle data only. It is not connected to Slack and does not display live workspace activity.** Channel names, huddle states, participants, and workspace statistics shown in the interface are illustrative.
+
+Live Slack integration is planned but is not currently implemented.
 
 ## Features
-Active Huddles: View all active huddles in one dashboard
-Workspace Overview: See all workspace activity statistics at a glance
-All Channels: Browse workspace channels and check their huddle status
-Expandable Channel Details: View more information about individual channels
+
+- Active Huddles: View example active huddles in one dashboard.
+- Workspace Overview: See illustrative workspace activity statistics.
+- All Channels: Browse example channels and their huddle status.
+- Expandable Channel Details: View additional example information for individual channels.
 
 ## Tech Stack
+
 - TypeScript
 - React
 - Vite
 - CSS
-- Slack API (planned)
 
-## Status
-This is still a WIP and is demo-based. Slack integration is being worked on as soon as my request to Hack Club admins gets accepted
+## Privacy
+
+Huddler does not record, transcribe, or listen to huddles. This demo only displays sample data.
