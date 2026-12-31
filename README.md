@@ -4,7 +4,7 @@ Huddler is a dashboard concept for discovering active voice channels and finding
 
 ## Demo status
 
-**This version uses sample/demo huddle data only. It is not connected to Slack and does not display live workspace activity.** Channel names, huddle states, participants, and workspace statistics shown in the interface are illustrative.
+**This version uses sample/demo huddle data only. It is not connected to Slack and does not display live workspace activity.** Channel names, huddle states, participants, and workspace statistics shown in the interface are demonstrative.
 
 Live Slack integration is planned but is not currently implemented.
 
